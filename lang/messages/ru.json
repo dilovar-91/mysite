@@ -1,0 +1,22 @@
+{
+  "my_projects": "Мои проекты",
+  "tech_stack": "Стек",
+  "view_project": "Посмотреть проект",
+  "LocaleSwitcher": {
+    "label": "Выберите язык",
+    "locale": "Русский",
+    "en": "Английский",
+    "tg": "Таджикиский"
+  },
+  "header": {
+    "home": "Главная",
+    "about": "Обо мне",
+    "projects": "Проекты",
+    "blog": "Блог",
+    "contact": "Контакты"
+  },
+  "project": {
+    "live_demo": "Демо",
+    "view_source_code": "Исходный код"
+  }
+}

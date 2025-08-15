@@ -5,8 +5,13 @@ import {
 } from "@/components/magicui/terminal";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export default function NotFound() {
+   const pathname = usePathname(); // Get the current (not found) route
+
+  // Log the missing route to the browser console
+  console.log("404: Page not found:", pathname);
   return (
     <div className="flex min-h-screen w-full flex-col items-center justify-center bg-black text-green-400 font-mono text-sm">
       <div className="container mx-auto px-4 max-w-md">
@@ -15,9 +20,9 @@ export default function NotFound() {
             ❌ Error: Page Not Found (404)
           </TypingAnimation>
 
-          <AnimatedSpan className="text-yellow-400 mt-2">
-            <span>⚠️  Route could not be resolved.</span>
-          </AnimatedSpan>
+         <AnimatedSpan className="text-yellow-400 mt-2">
+              <span>⚠️  Route not found: {pathname || "Unknown"}</span>
+            </AnimatedSpan>
 
           <TypingAnimation className="text-gray-300 mt-3">
             > Running diagnostic...
@@ -29,9 +34,9 @@ export default function NotFound() {
           <AnimatedSpan className="text-green-500">
             <span>✔ Checking dynamic segments...</span>
           </AnimatedSpan>
-          <AnimatedSpan className="text-red-500">
-            <span>✖ No matching route found.</span>
-          </AnimatedSpan>
+           <TypingAnimation className="text-blue-400 mt-2">
+               Tip: The page  {pathname} does not exist. 
+            </TypingAnimation>
 
           <TypingAnimation className="text-blue-400 mt-2">
             Suggestion: Check the URL or navigate home.

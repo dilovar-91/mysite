@@ -38,6 +38,10 @@ const frontEndTech = [
   { name: "Bootstrap", slug: "bootstrap" },
   { name: "Vue.js", slug: "vue.js" },
   { name: "Nuxt", slug: "nuxt" },
+  { name: "Figma", slug: "figma" },
+  { name: "Shadcn UI", slug: "shadcnui" },
+  { name: "Vuetify.js", slug: "vuetify" },
+  { name: "Webpack", slug: "webpack" },
 ];
 
 // Dev Tools
@@ -49,11 +53,12 @@ const devTools = [
   // API & Backend Services
   { name: "Postman", slug: "postman" },
   { name: "Laravel", slug: "laravel" },
-  { name: "Appwrite", slug: "appwrite" },
+  { name: "Fastapi", slug: "fastapi" },
+  { name: "Filament", slug: "filament" },
+  { name: "New Relic", slug: "newrelic" },
 
   // UI & Design
-  { name: "Figma", slug: "figma" },
-  { name: "Shadcn UI", slug: "shadcnui" },
+  
 
   // Development & Tooling
   { name: "Vite", slug: "vite" },
@@ -63,10 +68,6 @@ const devTools = [
   // Databases & ORM
   { name: "MySQL", slug: "mysql" },
   { name: "POSTGRES", slug: "postgresql" },
-
-  // Payment Gateways
-  { name: "Stripe", slug: "stripe" },
-  { name: "Lemon Squeezy", slug: "lemonsqueezy" },
 ];
 
 const frontEndIcons = frontEndTech.map((tech) => ({
@@ -81,7 +82,7 @@ const devToolsIcons = devTools.map((tech) => ({
 
 const StackList = ({ items }: TechStackProps) => {
  return ( <>
-    <Marquee className="[--duration:20s]" >
+    <Marquee className="[--duration:20s] mt-12" >
       <div className="flex gap-8">
         {items.map((tech, i) => (
           <div key={i} className="relative group text-center">

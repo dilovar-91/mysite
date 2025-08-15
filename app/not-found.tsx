@@ -1,3 +1,4 @@
+'use client'
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import {
@@ -5,12 +6,13 @@ import {
   TypingAnimation,
   AnimatedSpan,
 } from "@/components/magicui/terminal";
+import { usePathname } from "next/navigation";
 
 // Import the custom styles
 import "./404.css";
-import { Header } from "@/components/header";
 
 export default function NotFound() {
+   const pathname = usePathname(); // Get the current (not found) route
   return ( 
         <div className="terminal-background">
       <div className="container mx-auto px-4 flex items-center justify-center min-h-screen">
@@ -34,6 +36,10 @@ export default function NotFound() {
             <AnimatedSpan className="text-green-500">
               <span>✔ Checking /docs...</span>
             </AnimatedSpan>
+
+            <AnimatedSpan className="text-red-500 mt-2">
+               Tip: The page  {pathname} does not exist. 
+            </AnimatedSpan>
             <AnimatedSpan className="text-red-500">
               <span>✖ No valid route found.</span>
             </AnimatedSpan>
@@ -44,7 +50,7 @@ export default function NotFound() {
 
             <div className="mt-4 flex justify-end">
               <Link href="/">
-                <Button className="bg-green-600 hover:bg-green-500 text-black font-bold px-5 py-2 rounded">
+                <Button className="bg-green-500 hover:bg-green-600 text-white font-bold px-5 py-2 rounded">
                   ← Go Home
                 </Button>
               </Link>

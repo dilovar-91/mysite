@@ -2,7 +2,9 @@
 
 import { CalendarIcon, HomeIcon, MailIcon, PencilIcon } from "lucide-react";
 import Link from "next/link";
-import React from "react";
+import React, { use } from "react";
+
+import { useTranslations } from 'next-intl';
 
 import { ThemeToggle } from "@/components/theme-toggle";
 import { buttonVariants } from "@/components/ui/button";
@@ -15,6 +17,7 @@ import {
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import { Dock, DockIcon } from "@/components/magicui/dock";
+import LocaleSwitcher from "@/components/LocaleSwitcher";
 
 export type IconProps = React.HTMLAttributes<SVGElement>;
 
@@ -64,8 +67,8 @@ const Icons = {
 
 const DATA = {
   navbar: [
-    { href: "/", icon: HomeIcon, label: "Home" },
-    { href: "blog", icon: PencilIcon, label: "Blog" },
+    { href: "/", icon: HomeIcon, labelKey: "header.home", label: "Home" },
+    { href: "blog", icon: PencilIcon, labelKey: "header.blog",  label: "Blog" },
   ],
   contact: {
     social: {
@@ -94,6 +97,7 @@ const DATA = {
 };
 
 export function Header() {
+  const t = useTranslations();
   return (
     <div className="sticky top-2 z-50 bg-background/80 supports-[backdrop-filter]:bg-background/60">
       <TooltipProvider>
@@ -114,7 +118,7 @@ export function Header() {
                   </Link>
                 </TooltipTrigger>
                 <TooltipContent>
-                  <p>{item.label}</p>
+                  <p>{t(item.labelKey) || item.label  }</p>
                 </TooltipContent>
               </Tooltip>
             </DockIcon>
@@ -152,7 +156,20 @@ export function Header() {
               </TooltipContent>
             </Tooltip>
           </DockIcon>
+
+          <DockIcon className="ml-12">
+            <Tooltip>
+              <TooltipTrigger asChild>
+                 <LocaleSwitcher />
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>Language</p>
+              </TooltipContent>
+            </Tooltip>
+          </DockIcon>
         </Dock>
+
+       
       </TooltipProvider>
     </div>
   );

@@ -1,5 +1,5 @@
 export const siteConfig = {
-  name: "Changelog Template",
+  name: "Azimoff",
   url: "https://changelog-magicui.vercel.app",
   description: "A minimal changelog template built using Next.js.",
   links: {

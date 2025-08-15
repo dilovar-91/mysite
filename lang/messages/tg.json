@@ -1,0 +1,22 @@
+{
+  "my_projects": "Лоихахои ман",
+  "tech_stack": "Технологияхо",
+  "view_project": "Мушохидаи проект",
+  "LocaleSwitcher": {
+    "label": "Интихоби забон",
+    "locale": "Точики",
+    "ru": "Руси",
+    "en": "Англиси"
+  },
+  "header": {
+    "home": "Сахифаи асоси",
+    "about": "Оиди ман ",
+    "projects": "Лоихахо",
+    "blog": "Блог",
+    "contact": "Тамос"
+  },
+  "project": {
+    "live_demo": "Демо",
+    "view_source_code": "Исходный код"
+  }
+}

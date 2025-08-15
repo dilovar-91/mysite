@@ -1,0 +1,22 @@
+{
+  "my_projects": "MY PROJECTS",
+  "tech_stack": "Tech Stack",
+  "view_project": "View Project",
+  "LocaleSwitcher": {
+    "label": "Select language",
+    "locale": "English",
+    "ru": "Russian",
+    "tg": "Tajik"
+  },
+  "header": {
+    "home": "Home",
+    "about": "About",
+    "projects": "Projects",
+    "blog": "Blog",
+    "contact": "Contact"
+  },
+  "project": {
+    "live_demo": "Live Demo",
+    "view_source_code": "View Source Code"
+  }
+}

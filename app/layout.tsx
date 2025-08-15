@@ -3,6 +3,9 @@ import { GeistSans } from "geist/font/sans"
 import { GeistMono } from "geist/font/mono"
 import { ThemeProvider } from "@/components/theme-provider"
 import { siteConfig } from "@/lib/site"
+import {NextIntlClientProvider} from 'next-intl';
+import {getLocale} from 'next-intl/server';
+
 import "./globals.css"
 import { Header } from "@/components/header"
 
@@ -22,18 +25,22 @@ export const metadata: Metadata = {
   description: siteConfig.description,
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+
+  const locale = await getLocale();
+
   return (
     <html
-      lang="en"
+        lang={locale}
       className={`${GeistSans.variable} ${GeistMono.variable} antialiased`}
       suppressHydrationWarning
     >
       <body>
+        <NextIntlClientProvider>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
@@ -43,6 +50,7 @@ export default function RootLayout({
           <Header />
           {children}
         </ThemeProvider>
+        </NextIntlClientProvider>
       </body>
     </html>
   )
